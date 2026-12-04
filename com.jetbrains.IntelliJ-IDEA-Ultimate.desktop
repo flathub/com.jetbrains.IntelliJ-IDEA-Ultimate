@@ -1,10 +1,10 @@
 [Desktop Entry]
-Categories=Development;IDE;
+Categories=Development;IDE
 Exec=idea-wrapper %F
 GenericName=Java and Kotlin IDE with agents
 Icon=com.jetbrains.IntelliJ-IDEA-Ultimate
-Keywords=development;idea;ide;intellij;java;
-MimeType=text/plain;inode/directory;
+Keywords=development;idea;ide;intellij;java
+MimeType=text/plain;inode/directory
 Name=IntelliJ IDEA
 StartupNotify=true
 StartupWMClass=com.jetbrains.IntelliJ-IDEA-Ultimate
