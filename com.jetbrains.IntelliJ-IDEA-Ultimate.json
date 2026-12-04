@@ -1,124 +1,124 @@
 {
-    "id": "com.jetbrains.IntelliJ-IDEA-Ultimate",
-    "runtime": "org.freedesktop.Sdk",
-    "runtime-version": "26.08",
-    "sdk": "org.freedesktop.Sdk",
-    "command": "idea-wrapper",
-    "finish-args": [
-        "--device=dri",
-        "--env=JAVA_HOME=/app/jbr",
-        "--filesystem=home",
-        "--share=ipc",
-        "--share=network",
-        "--socket=ssh-auth",
-        "--socket=gpg-agent",
-        "--socket=fallback-x11",
-        "--socket=wayland",
-        "--talk-name=org.freedesktop.secrets",
-        "--talk-name=org.freedesktop.FileManager1"
-    ],
-    "modules": [
+  "id": "com.jetbrains.IntelliJ-IDEA-Ultimate",
+  "runtime": "org.freedesktop.Sdk",
+  "runtime-version": "26.08",
+  "sdk": "org.freedesktop.Sdk",
+  "command": "idea-wrapper",
+  "finish-args": [
+    "--device=dri",
+    "--env=JAVA_HOME=/app/jbr",
+    "--filesystem=home",
+    "--share=ipc",
+    "--share=network",
+    "--socket=ssh-auth",
+    "--socket=gpg-agent",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--talk-name=org.freedesktop.secrets",
+    "--talk-name=org.freedesktop.FileManager1"
+  ],
+  "modules": [
+    {
+      "name": "dbus",
+      "buildsystem": "meson",
+      "config-opts": [
+        "-Dtools=true",
+        "-Dmessage_bus=false",
+        "-Dsystemd=disabled",
+        "-Dx11_autolaunch=disabled"
+      ],
+      "sources": [
         {
-            "name": "idea",
-            "build-commands": [
-                "cp -a idea-*/* ${FLATPAK_DEST}",
-                "cat idea.properties >> ${FLATPAK_DEST}/bin/idea.properties",
-                "install -Dm644 -t ${FLATPAK_DEST}/share/applications/ ${FLATPAK_ID}.desktop",
-                "install -Dm644 -t ${FLATPAK_DEST}/share/metainfo/ ${FLATPAK_ID}.metainfo.xml",
-                "install -Dm644 -t ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/ ${FLATPAK_ID}.svg"
-            ],
-            "buildsystem": "simple",
-            "sources": [
-                {
-                    "type": "archive",
-                    "strip-components": 0,
-                    "only-arches": [
-                        "aarch64"
-                    ],
-                    "sha256": "72cd5618cece2d06e4cfa6fb4b692fcdc7e6d59aaf811e67e9ba4871e02495b6",
-                    "url": "https://download.jetbrains.com/idea/idea-2026.3.0.1-aarch64.tar.gz",
-                    "x-checker-data": {
-                        "code": "IIU",
-                        "is-main-source": true,
-                        "type": "jetbrains"
-                    }
-                },
-                {
-                    "type": "archive",
-                    "strip-components": 0,
-                    "only-arches": [
-                        "x86_64"
-                    ],
-                    "sha256": "def869cc0109273f5a144ac669c739029e9bd5178d137213b8d15298c0055858",
-                    "url": "https://download.jetbrains.com/idea/idea-2026.3.0.1.tar.gz",
-                    "x-checker-data": {
-                        "code": "IIU",
-                        "is-main-source": true,
-                        "type": "jetbrains"
-                    }
-                },
-                {
-                    "type": "file",
-                    "path": "com.jetbrains.IntelliJ-IDEA-Ultimate.desktop"
-                },
-                {
-                    "type": "file",
-                    "path": "com.jetbrains.IntelliJ-IDEA-Ultimate.svg"
-                },
-                {
-                    "type": "file",
-                    "path": "com.jetbrains.IntelliJ-IDEA-Ultimate.metainfo.xml"
-                },
-                {
-                    "type": "file",
-                    "path": "idea.properties"
-                }
-            ]
-        },
-        {
-            "name": "dbus",
-            "buildsystem": "meson",
-            "config-opts": [
-                "-Dtools=true",
-                "-Dmessage_bus=false",
-                "-Dsystemd=disabled",
-                "-Dx11_autolaunch=disabled"
-            ],
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.4.tar.xz",
-                    "sha256": "d08b05526c2cb7966a5fb79210d6112b1aca3d135f315c1b302e14b4b0297dac",
-                    "x-checker-data": {
-                        "type": "anitya",
-                        "project-id": 5356,
-                        "stable-only": true,
-                        "url-template": "https://dbus.freedesktop.org/releases/dbus/dbus-$version.tar.xz"
-                    }
-                }
-            ]
-        },
-        {
-            "name": "ide-flatpak-wrapper",
-            "buildsystem": "meson",
-            "config-opts": [
-                "-Deditor_binary=/app/bin/idea",
-                "-Deditor_title=IntelliJ IDEA",
-                "-Dprogram_name=idea-wrapper",
-                "-Dfirst_run_template=README.md",
-                "-Dflagfile_prefix=flatpak-idea"
-            ],
-            "sources": [
-                {
-                    "type": "git",
-                    "url": "https://github.com/flathub/ide-flatpak-wrapper.git",
-                    "commit": "a9d22d1b36fc8bb814c77d70957715bbc5840f83"
-                },
-                {
-                    "type": "file",
-                    "path": "README.md"
-                }
-            ]
+          "type": "archive",
+          "url": "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.4.tar.xz",
+          "sha256": "d08b05526c2cb7966a5fb79210d6112b1aca3d135f315c1b302e14b4b0297dac",
+          "x-checker-data": {
+            "type": "anitya",
+            "project-id": 5356,
+            "stable-only": true,
+            "url-template": "https://dbus.freedesktop.org/releases/dbus/dbus-$version.tar.xz"
+          }
         }
-    ]
+      ]
+    },
+    {
+      "name": "ide-flatpak-wrapper",
+      "buildsystem": "meson",
+      "config-opts": [
+        "-Deditor_binary=/app/bin/idea",
+        "-Deditor_title=IntelliJ IDEA",
+        "-Dprogram_name=idea-wrapper",
+        "-Dfirst_run_template=README.md",
+        "-Dflagfile_prefix=flatpak-idea"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/flathub/ide-flatpak-wrapper.git",
+          "commit": "a9d22d1b36fc8bb814c77d70957715bbc5840f83"
+        },
+        {
+          "type": "file",
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "name": "idea",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cp -a idea-*/* ${FLATPAK_DEST}",
+        "install -Dm644 -t ${FLATPAK_DEST}/share/metainfo/ ${FLATPAK_ID}.metainfo.xml",
+        "install -Dm644 -t ${FLATPAK_DEST}/share/applications/ ${FLATPAK_ID}.desktop",
+        "install -Dm644 -t ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/ ${FLATPAK_ID}.svg",
+        "cat idea.properties >> ${FLATPAK_DEST}/bin/idea.properties"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://download.jetbrains.com/idea/idea-2026.3.1.tar.gz",
+          "sha256": "4c7d26bd9241e188f6a419c22d22ce08510fd0a769489573626987bed15ea4f5",
+          "strip-components": 0,
+          "only-arches": [
+            "x86_64"
+          ],
+          "x-checker-data": {
+            "type": "jetbrains",
+            "code": "IIU",
+            "is-main-source": true
+          }
+        },
+        {
+          "type": "archive",
+          "url": "https://download.jetbrains.com/idea/idea-2026.3.1-aarch64.tar.gz",
+          "sha256": "bef5dfd232464f0d0a872ce520ec473e8a0b16faa9e6ed231610d73d8f58c538",
+          "strip-components": 0,
+          "only-arches": [
+            "aarch64"
+          ],
+          "x-checker-data": {
+            "type": "jetbrains",
+            "code": "IIU",
+            "is-main-source": true
+          }
+        },
+        {
+          "type": "file",
+          "path": "com.jetbrains.IntelliJ-IDEA-Ultimate.metainfo.xml"
+        },
+        {
+          "type": "file",
+          "path": "com.jetbrains.IntelliJ-IDEA-Ultimate.desktop"
+        },
+        {
+          "type": "file",
+          "path": "com.jetbrains.IntelliJ-IDEA-Ultimate.svg"
+        },
+        {
+          "type": "file",
+          "path": "idea.properties"
+        }
+      ]
+    }
+  ]
 }
