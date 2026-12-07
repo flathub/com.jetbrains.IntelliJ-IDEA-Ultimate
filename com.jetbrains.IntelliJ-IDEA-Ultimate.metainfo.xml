@@ -18,8 +18,8 @@
         <content_attribute id="social-info">moderate</content_attribute>
     </content_rating>
     <branding>
-        <color scheme_preference="light" type="primary">#ff8100</color>
-        <color scheme_preference="dark" type="primary">#047dfc</color>
+        <color scheme_preference="light" type="primary">#648fff</color>
+        <color scheme_preference="dark" type="primary">#002a97</color>
     </branding>
     <categories>
         <category>Development</category>
@@ -130,19 +130,6 @@
                     <li>When opening a recent project, the <em>Maven</em> tool window is now populated with the corresponding data.</li>
                     <li>Several causes of IDE freezes have been resolved.</li>
                     <li>The vertical scrollbar is once again displayed correctly in the <em>Markdown</em> preview pane.</li>
-                </ul>
-                <p>Get more details in our blog post.</p>
-            </description>
-        </release>
-        <release version="2026.2.2" date="2026-09-02">
-            <url type="details">https://youtrack.jetbrains.com/articles/IDEA-A-2100662739</url>
-            <description>
-                <p>IntelliJ IDEA 2026.2.2 is out with the following improvements:</p>
-                <ul>
-                    <li>Loading a remote OpenAPI specification no longer fails.</li>
-                    <li>The order of terminal tabs is now preserved after reopening a project.</li>
-                    <li>Checkboxes in Markdown now have improved contrast for better visibility.</li>
-                    <li>The vertical scrollbar is once again displayed correctly in the Markdown preview pane.</li>
                 </ul>
                 <p>Get more details in our blog post.</p>
             </description>
