@@ -75,7 +75,10 @@
     <releases>
         <release version="2026.3.2" date="2026-12-17">
             <url type="details">https://youtrack.jetbrains.com/articles/IDEA-A-2100662798</url>
-            <description></description>
+            <description>
+                <p>IntelliJ IDEA 2026.3.2 is out, fixing security issues. To learn more about the fixed vulnerabilities directly related to IntelliJ IDEA, check out our Security Bulletin. Security bulletins are usually published a few days after the release date.</p>
+                <p>For more details, please refer to the release notes.</p>
+            </description>
         </release>
         <release version="2026.3.1" date="2026-12-03">
             <url type="details">https://youtrack.jetbrains.com/articles/IDEA-A-2100662783</url>
@@ -122,18 +125,6 @@
                     <li>Import optimization now works as expected without affecting IDE responsiveness during code formatting, saving, or committing changes.</li>
                     <li>The IDE starts up reliably even if the plugin cache file contains invalid data.</li>
                     <li>Oracle's fixes were integrated into JBR.</li>
-                </ul>
-                <p>Get more details in our blog post.</p>
-            </description>
-        </release>
-        <release version="2026.2.3" date="2026-09-16">
-            <url type="details">https://youtrack.jetbrains.com/articles/IDEA-A-2100662741</url>
-            <description>
-                <p>IntelliJ IDEA 2026.2.3 is out with the following improvements:</p>
-                <ul>
-                    <li>When opening a recent project, the <em>Maven</em> tool window is now populated with the corresponding data.</li>
-                    <li>Several causes of IDE freezes have been resolved.</li>
-                    <li>The vertical scrollbar is once again displayed correctly in the <em>Markdown</em> preview pane.</li>
                 </ul>
                 <p>Get more details in our blog post.</p>
             </description>
